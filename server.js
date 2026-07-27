@@ -24,12 +24,14 @@ function isAllowedRtmp(value) {
 }
 
 function safeSend(socket, data) {
-  if (socket.readyState === socket.OPEN) socket.send(JSON.stringify(data));
+  if (socket.readyState === 1) socket.send(JSON.stringify(data));
 }
 
 wss.on("connection", (socket) => {
+  console.log("[Stream] Navigateur connecté.");
   let ffmpeg = null;
   let configured = false;
+  let receivedBytes = 0;
 
   const stop = () => {
     if (!ffmpeg) return;
@@ -77,12 +79,16 @@ wss.on("connection", (socket) => {
 
         ffmpeg = spawn(ffmpegPath, args, { stdio: ["pipe", "ignore", "pipe"] });
         configured = true;
+        console.log(`[Stream] Démarrage Twitch/RTMP (${safeBitrate} kb/s, ${safeFps} FPS).`);
 
         ffmpeg.stderr.on("data", (data) => {
           const line = data.toString().trim();
           if (line) console.warn("[FFmpeg]", line.replace(streamUrl, "[RTMP MASQUÉ]"));
         });
-        ffmpeg.on("spawn", () => safeSend(socket, { type: "ready" }));
+        ffmpeg.on("spawn", () => {
+          console.log("[Stream] FFmpeg prêt, attente des données vidéo.");
+          safeSend(socket, { type: "ready" });
+        });
         ffmpeg.on("error", () => safeSend(socket, {
           type: "error",
           message: "Impossible de lancer FFmpeg sur le serveur."
@@ -104,11 +110,18 @@ wss.on("connection", (socket) => {
     }
 
     if (ffmpeg?.stdin?.writable) {
+      receivedBytes += payload.length;
+      if (receivedBytes === payload.length) {
+        console.log("[Stream] Premières données vidéo reçues.");
+      }
       ffmpeg.stdin.write(payload);
     }
   });
 
-  socket.on("close", stop);
+  socket.on("close", () => {
+    console.log("[Stream] Navigateur déconnecté.");
+    stop();
+  });
   socket.on("error", stop);
 });
 
