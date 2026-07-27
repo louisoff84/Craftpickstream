@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftpickStream</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div>
+          <strong>Craftpick</strong>
+          <span>STREAM</span>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active">◉ <span>Studio</span></button>
+        <button class="nav-item" disabled>▦ <span>Scènes</span></button>
+        <button class="nav-item" disabled>⚙ <span>Paramètres</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" id="sideStatusDot"></span>
+        <span id="sideStatus">Hors ligne</span>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">STUDIO DE DIFFUSION</p>
+          <h1>Prêt à passer en direct ?</h1>
+        </div>
+        <div class="live-timer" id="liveTimer">00:00:00</div>
+      </header>
+
+      <section class="workspace">
+        <div class="preview-panel card">
+          <div class="card-title">
+            <div>
+              <h2>Aperçu</h2>
+              <p id="sourceName">Aucune source sélectionnée</p>
+            </div>
+            <button class="secondary small" id="refreshSources">Actualiser</button>
+          </div>
+
+          <div class="video-frame">
+            <video id="preview" autoplay muted playsinline></video>
+            <div class="empty-preview" id="emptyPreview">
+              <div class="screen-icon">▣</div>
+              <strong>Sélectionne un écran ou une fenêtre</strong>
+              <span>L’aperçu apparaîtra ici</span>
+            </div>
+            <span class="live-badge hidden" id="liveBadge">● LIVE</span>
+          </div>
+
+          <div class="meter-row">
+            <span>Audio</span>
+            <div class="meter"><div id="audioMeter"></div></div>
+            <span id="audioLabel">-- dB</span>
+          </div>
+        </div>
+
+        <aside class="settings-column">
+          <div class="card settings-card">
+            <div class="card-title">
+              <div>
+                <h2>Configuration</h2>
+                <p>Plateforme et qualité du direct</p>
+              </div>
+            </div>
+
+            <label>Plateforme</label>
+            <div class="platform-grid">
+              <button class="platform active" data-platform="twitch">Twitch</button>
+              <button class="platform" data-platform="kick">Kick</button>
+              <button class="platform" data-platform="custom">RTMP</button>
+            </div>
+
+            <label for="streamKey">Clé de stream</label>
+            <div class="secret-field">
+              <input id="streamKey" type="password" placeholder="Colle ta clé ici" autocomplete="off">
+              <button id="toggleKey" title="Afficher ou masquer">◉</button>
+            </div>
+
+            <div id="customUrlGroup" class="hidden">
+              <label for="customUrl">Adresse RTMP complète</label>
+              <input id="customUrl" placeholder="rtmps://serveur/app/clé">
+            </div>
+
+            <div class="form-grid">
+              <div>
+                <label for="resolution">Résolution</label>
+                <select id="resolution">
+                  <option value="1920x1080">1080p</option>
+                  <option value="1280x720" selected>720p</option>
+                  <option value="854x480">480p</option>
+                </select>
+              </div>
+              <div>
+                <label for="fps">Images/s</label>
+                <select id="fps">
+                  <option value="60">60 FPS</option>
+                  <option value="30" selected>30 FPS</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="bitrate">Débit vidéo : <strong id="bitrateValue">4500</strong> kb/s</label>
+            <input id="bitrate" type="range" min="1500" max="8000" step="250" value="4500">
+
+            <label class="check-row">
+              <input id="systemAudio" type="checkbox" checked>
+              <span>Capturer l’audio système</span>
+            </label>
+          </div>
+
+          <button class="go-live" id="goLive" disabled>
+            <span class="button-icon">●</span>
+            <span id="goLiveText">Lancer le direct</span>
+          </button>
+          <p class="error-message" id="errorMessage"></p>
+        </aside>
+      </section>
+
+      <section class="sources-card card">
+        <div class="card-title">
+          <div>
+            <h2>Sources disponibles</h2>
+            <p>Choisis ce que les spectateurs verront</p>
+          </div>
+        </div>
+        <div class="sources-grid" id="sourcesGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
