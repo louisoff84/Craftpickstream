@@ -5,7 +5,7 @@ const { spawn } = require("child_process");
 const { WebSocketServer } = require("ws");
 const ffmpegPath = require("ffmpeg-static");
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 9854;
 const app = express();
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: "/stream" });
