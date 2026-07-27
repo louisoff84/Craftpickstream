@@ -33,7 +33,7 @@ let analyserContext = null;
 let meterFrame = null;
 
 const endpoints = {
-  twitch: "rtmp://live.twitch.tv/app/",
+  twitch: "rtmps://live.twitch.tv:443/app/",
   kick: "rtmps://fa723fc1b171.global-contribute.live-video.net:443/app/"
 };
 
