@@ -23,7 +23,7 @@ npm install
 npm start
 ```
 
-Le site est ensuite disponible sur `http://localhost:3000`.
+Le site est ensuite disponible sur `http://localhost:9854`.
 
 Pour l'utiliser depuis un autre appareil ou un vrai domaine, configure un
 reverse proxy HTTPS avec le support des WebSockets. Le partage d'écran exige
