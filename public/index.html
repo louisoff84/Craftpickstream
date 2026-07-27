@@ -19,7 +19,7 @@
 
       <nav>
         <button class="nav-item active">◉ <span>Studio</span></button>
-        <button class="nav-item" disabled>▦ <span>Scènes</span></button>
+          <button class="nav-item" disabled>▦ <span>Scènes</span></button>
         <button class="nav-item" disabled>⚙ <span>Paramètres</span></button>
       </nav>
 
@@ -45,7 +45,7 @@
               <h2>Aperçu</h2>
               <p id="sourceName">Aucune source sélectionnée</p>
             </div>
-            <button class="secondary small" id="refreshSources">Actualiser</button>
+            <button class="secondary small" id="chooseSource">Partager mon écran</button>
           </div>
 
           <div class="video-frame">
@@ -134,11 +134,17 @@
             <p>Choisis ce que les spectateurs verront</p>
           </div>
         </div>
-        <div class="sources-grid" id="sourcesGrid"></div>
+        <div class="browser-help">
+          <div class="help-icon">↗</div>
+          <div>
+            <strong>Le partage se fait directement depuis ton navigateur</strong>
+            <p>Clique sur « Partager mon écran », puis choisis un écran, une fenêtre ou un onglet.</p>
+          </div>
+        </div>
       </section>
     </main>
   </div>
 
-  <script src="renderer.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
